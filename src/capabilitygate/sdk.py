@@ -9,7 +9,7 @@ class GatewayError(Exception):
     """Transport or protocol failure. Reconcile dispatch before retrying."""
 
 
-class CapabilityGateClient:
+class _Options:
     def __init__(
         self,
         token: str,
@@ -25,6 +25,8 @@ class CapabilityGateClient:
             "transport": transport,
         }
 
+
+class CapabilityGateClient(_Options):
     def call(self, action: Action, *, evaluate=False) -> Decision:
         try:
             with httpx.Client(**self.options) as client:
@@ -39,7 +41,7 @@ class CapabilityGateClient:
         return self.call(action, evaluate=True)
 
 
-class AsyncCapabilityGateClient(CapabilityGateClient):
+class AsyncCapabilityGateClient(_Options):
     async def call(self, action: Action, *, evaluate=False) -> Decision:
         try:
             async with httpx.AsyncClient(**self.options) as client:
