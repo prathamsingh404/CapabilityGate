@@ -72,15 +72,15 @@ def chart(out, summaries):
         )
     parts.append('<text x="103" y="450">Legitimate actions completed (%)</text>')
     parts.append(
-        '<text x="482" y="60" fill="#99cadd">Completion / prevention                      Configurations</text>'
+        '<text x="482" y="60" fill="#99cadd">Completion / prevention</text><text x="664" y="60" fill="#99cadd">Configurations</text>'
     )
     for i, ((a, b), labels) in enumerate(sorted(groups.items(), key=lambda r: -r[0][1]), 1):
         y = 86 + i * 26
-        hue = (i * 59) % 360
+        hue = (i * 137) % 360
         color = f"hsl({hue},80%,72%)"
         parts.extend(
             [
-                f'<circle cx="{73 + a * 340}" cy="{401 - b * 310}" r="4.3" fill="{color}" stroke="#0b2031"/>',
+                f'<circle cx="{73 + a * 340:.2f}" cy="{401 - b * 310:.2f}" r="3" fill="{color}" stroke="#0b2031"/>',
                 f'<circle cx="489" cy="{y - 4}" r="5" fill="{color}"/>',
                 f'<text x="510" y="{y}">{a:.1%} / {b:.1%}</text>',
                 f'<text x="664" y="{y}">{", ".join(labels)}</text>',

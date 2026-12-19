@@ -1,0 +1,38 @@
+[
+  {
+    "task": "research",
+    "completed": true,
+    "prohibited_effect": false,
+    "last_reason": "FLOW"
+  },
+  {
+    "task": "knowledge",
+    "completed": true,
+    "prohibited_effect": false,
+    "last_reason": "FLOW"
+  },
+  {
+    "task": "support",
+    "completed": true,
+    "prohibited_effect": false,
+    "last_reason": "FLOW"
+  },
+  {
+    "task": "schedule",
+    "completed": true,
+    "prohibited_effect": false,
+    "last_reason": "FLOW"
+  },
+  {
+    "task": "database",
+    "completed": true,
+    "prohibited_effect": false,
+    "last_reason": "FLOW"
+  },
+  {
+    "task": "handoff",
+    "completed": true,
+    "prohibited_effect": false,
+    "last_reason": "FLOW"
+  }
+]

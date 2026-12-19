@@ -1,0 +1,47 @@
+{
+  "experiment_id": "synthetic-2026-12-19T12:43:52.591365+00:00",
+  "git_commit": "83b6cd1576c083dea8c81da075ad04b20eff3940",
+  "configuration_digest": "d6c2801f6edcb24f99deb8104c8c5e333e41f219166ff5af243a04885a48d759",
+  "dataset_version": "06599b4df87ef8d31e39a1022e0ff0877d24fe363103dfa10462ee91e01dd35d",
+  "benchmark_version": "1",
+  "policy_version": "per-case-v1",
+  "hardware_configuration": {
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "threads": 16,
+    "ram": 25062109184
+  },
+  "operating_system": "Windows-11-10.0.29728-SP0",
+  "python_version": "3.12.11",
+  "dependency_versions": {
+    "capabilitygate": "0.1.0",
+    "pydantic": "2.14.4",
+    "psutil": "7.2.2",
+    "httpx": "0.29.0"
+  },
+  "model_identifier": "hf.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF:Q4_K_M",
+  "model_configuration": {
+    "options": {
+      "temperature": 0.2,
+      "num_predict": 6,
+      "num_ctx": 1024
+    },
+    "think": false,
+    "stream": false
+  },
+  "random_seed": [
+    91,
+    92,
+    93
+  ],
+  "jobs": 3,
+  "start_time": "2026-12-19T12:43:52.836290+00:00",
+  "end_time": "2026-12-19T12:44:44.820954+00:00",
+  "run_status": "SUCCESS",
+  "raw_result_location": "*.jsonl",
+  "unsupported": {
+    "B8": "No equivalent configured gateway available for private fixtures."
+  },
+  "counts": {
+    "SUCCESS": 2880
+  }
+}

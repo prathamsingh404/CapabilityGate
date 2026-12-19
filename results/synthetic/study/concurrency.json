@@ -1,0 +1,17 @@
+{
+  "reasons": [
+    "BUDGET",
+    "BUDGET",
+    "PERMITTED",
+    "PERMITTED",
+    "BUDGET",
+    "BUDGET",
+    "BUDGET",
+    "BUDGET"
+  ],
+  "observed_effects": 2,
+  "replay_matrix": {
+    "ALLOW -> DENY": 2,
+    "DENY -> DENY": 6
+  }
+}
