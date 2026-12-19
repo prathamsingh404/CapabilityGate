@@ -2,7 +2,8 @@ import time
 
 from pydantic import ValidationError
 
-from .flow import Flow, join, record
+from .approvals import Approvals, change, consent, pending
+from .flow import join, record
 from .grants import READS, chain
 from .policy import Action, Decision, decide, validate
 from .storage import digest, uid
@@ -46,7 +47,7 @@ def facts(t, a):
     }
 
 
-class Gate(Flow):
+class Gate(Approvals):
     def call(self, token, request, *, evaluate=False):
         start = time.perf_counter_ns()
         with self.tx(token, ("agent", "service")) as t:
@@ -79,7 +80,13 @@ class Gate(Flow):
                 ):
                     raise RuntimeError("Policy unavailable")
                 p = validate(policy["rules"])
+                if a.approval:
+                    approval = a.approval
+                    if not consent(t, a, snapshot, v, action_hash, evaluate):
+                        snapshot["failure"] = "APPROVAL_INVALID"
                 outcome, reason = decide(p, snapshot)
+                if outcome == "REQUIRE_APPROVAL" and not evaluate:
+                    approval = pending(t, a, snapshot, v, action_hash)
             except (ValidationError, UnicodeError):
                 outcome, reason = "DENY", "SCHEMA"
             except Exception:  # noqa: BLE001 - boundary fails closed
@@ -121,6 +128,8 @@ class Gate(Flow):
             execution = "NOT_DISPATCHED"
             output = None
             if outcome == "ALLOW" and not evaluate:
+                if a.approval:
+                    change(t, t.get("approval", a.approval), "CONSUMED")
                 if a.request_id:
                     t.put("seen", t.actor + a.request_id, key)
                 for g in family:

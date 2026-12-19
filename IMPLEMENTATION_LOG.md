@@ -165,3 +165,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Bind and consume one-time approvals
+
+## Checkpoint CG-008
+
+### Objective and implementation
+Bind consent to canonical action, source version and context under writer lock
+
+### Requirements and research consulted
+Phase 008 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+formal/ApprovalLifecycle.cfg, formal/ApprovalLifecycle.tla, formal/CapabilityLifecycle.cfg, formal/CapabilityLifecycle.tla, formal/check.py, src/capabilitygate/approvals.py, src/capabilitygate/gate.py, tests/test_approval.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+..................                                                       [100%]
+18 passed in 2.16s
+
+### Security review and unresolved issues
+Redacted arguments require an independent review channel
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Verify journal and sign portable evidence
