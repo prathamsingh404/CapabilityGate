@@ -1,21 +1,23 @@
 """Compare the local executable with the shared evaluator on validated facts."""
 
-import itertools, sys
+import itertools
+import sys
+
+from capabilitygate.grants import TOOLS
 from capabilitygate.opa import check
 from capabilitygate.policy import decide, validate
-from capabilitygate.grants import TOOLS
 
 p = validate(
-    dict(
-        allow=list(TOOLS),
-        deny=["ticket.update"],
-        approval=["email.send"],
-        blocked=["blocked"],
-        clearance={"desk": 1},
-    )
+    {
+        "allow": list(TOOLS),
+        "deny": ["ticket.update"],
+        "approval": ["email.send"],
+        "blocked": ["blocked"],
+        "clearance": {"desk": 1},
+    }
 )
 facts = [
-    dict(tool=t, resource=r, label=l, size=s, requires=q, approved=a, failure=e)
+    {"tool": t, "resource": r, "label": l, "size": s, "requires": q, "approved": a, "failure": e}
     for t, r, l, s, q, a, e in itertools.product(
         TOOLS,
         ["desk", "other", "blocked"],

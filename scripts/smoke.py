@@ -24,6 +24,7 @@ def smoke(root):
     def cli(*args, token="", expect=0):
         result = subprocess.run(
             [str(Path(sys.executable).parent / ("cg.exe" if os.name == "nt" else "cg")), *args],
+            check=False,
             capture_output=True,
             text=True,
             env={**os.environ, "CG_DB": str(db), "CG_TOKEN": token},
@@ -40,7 +41,7 @@ def smoke(root):
     cli("register", "database.read", token=admin)
     cli("policy", "activate", "policies/demo.json", token=admin)
     scope = root / "scope.json"
-    scope.write_text(json.dumps(dict(task="job", tool="database.read", resources=["record"])))
+    scope.write_text(json.dumps({"task": "job", "tool": "database.read", "resources": ["record"]}))
     grant = cli("grant", "issue", worker["id"], str(scope), token=admin)["grant"]
     action = Action(task="job", resource="record", grant=grant, tool="database.read")
     with socket.socket() as sock:
@@ -78,7 +79,7 @@ def smoke(root):
         == 3
     )
     assert cli("benchmark", "--n", "12", "--agents", "4", "--out", str(root))["failures"] == 0
-    assert cli("report", str(root))["manifest"]["run_status"] == "SUCCESS"
+    assert cli("report", "--directory", str(root))["manifest"]["run_status"] == "SUCCESS"
     print("CLI, HTTP clients, revocation, audit, replay and disposable benchmark passed")
 
 

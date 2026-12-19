@@ -1,8 +1,15 @@
 """Per-function instrumented cost, including actual approvals and commits."""
 
-import cProfile, json, pstats, sys, tempfile, subprocess, platform
-from pathlib import Path
+import cProfile
+import json
+import platform
+import pstats
+import subprocess
+import sys
+import tempfile
 from importlib.metadata import version
+from pathlib import Path
+
 from capabilitygate import Gate
 from capabilitygate.benchmark import stamp
 from capabilitygate.storage import digest, uid
@@ -21,9 +28,15 @@ def run(out):
         grant = g.issue(
             admin,
             actor,
-            dict(task="job", tool=tool, resources=["record"], max_calls=200, approval=True),
+            {
+                "task": "job",
+                "tool": tool,
+                "resources": ["record"],
+                "max_calls": 200,
+                "approval": True,
+            },
         )
-        r = dict(task="job", tool=tool, grant=grant, resource="record")
+        r = {"task": "job", "tool": tool, "grant": grant, "resource": "record"}
 
         def step():
             decision = g.call(token, r)
@@ -57,29 +70,29 @@ def run(out):
                     }
                 )
         entries.sort(key=lambda e: -e["cumulative_ms"])
-        cfg = dict(iterations=100, warmup=5, approval=True)
-        manifest = dict(
-            experiment_id=uid(),
-            git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-            configuration=cfg,
-            configuration_digest=digest(cfg),
-            dataset_version="single-read",
-            benchmark_version="1",
-            hardware_configuration=platform.processor(),
-            operating_system=platform.platform(),
-            python_version=sys.version,
-            dependency_versions={
+        cfg = {"iterations": 100, "warmup": 5, "approval": True}
+        manifest = {
+            "experiment_id": uid(),
+            "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+            "configuration": cfg,
+            "configuration_digest": digest(cfg),
+            "dataset_version": "single-read",
+            "benchmark_version": "1",
+            "hardware_configuration": platform.processor(),
+            "operating_system": platform.platform(),
+            "python_version": sys.version,
+            "dependency_versions": {
                 p: version(p) for p in ("capabilitygate", "pydantic", "cryptography")
             },
-            model_identifier=None,
-            model_configuration=None,
-            random_seed=None,
-            policy_version=policy,
-            start_time=start,
-            end_time=stamp(),
-            run_status="SUCCESS",
-            raw_result_location="functions.json",
-        )
+            "model_identifier": None,
+            "model_configuration": None,
+            "random_seed": None,
+            "policy_version": policy,
+            "start_time": start,
+            "end_time": stamp(),
+            "run_status": "SUCCESS",
+            "raw_result_location": "functions.json",
+        }
         out.mkdir(parents=True, exist_ok=True)
         for key, obj in [("functions", entries), ("manifest", manifest)]:
             (out / (key + ".json")).write_text(json.dumps(obj, indent=2), encoding="utf8")
