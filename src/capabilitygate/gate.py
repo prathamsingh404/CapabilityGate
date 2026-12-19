@@ -29,10 +29,11 @@ def facts(t, a):
             error = "TOOL"
         elif a.resource not in g["resources"]:
             error = "RESOURCE"
-        elif any(x["calls"] >= x["max_calls"] or x["used"] + size > x["max_bytes"] for x in family):
-            error = "BUDGET"
         elif read and a.tool != "http.get" and not row:
             error = "ABSENT"
+        elif any(x["calls"] >= x["max_calls"] or x["used"] + size > x["max_bytes"] for x in family):
+            error = "BUDGET"
+
     return family, {
         "tool": a.tool,
         "resource": a.resource,

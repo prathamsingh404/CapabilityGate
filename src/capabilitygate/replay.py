@@ -13,6 +13,9 @@ from .storage import digest
 def simulate_budget(f, usage):
     if f["failure"] not in (None, "BUDGET"):
         return
+    if f["tool"] in ("database.read", "filesystem.read") and not f.get("version"):
+        f["failure"] = "ABSENT"
+        return
     f["failure"] = None
     for key, calls, used, maximum, limit in f["budgets"]:
         count, size = usage.setdefault(key, [calls, used])

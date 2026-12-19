@@ -220,9 +220,7 @@ def verify(anchor: Path | None = None):
 def replay(candidate: Path | None = None, mode: str = "B", out: Path = Path(".cg/replay")):
     """Export inspection (A), fixed (B) or budget (C) comparison."""
     g = gate()
-    if not g.audit(token())["valid"]:
-        raise PermissionError("Corrupt journal")
-    result = compare(g.records(token(), "decision"), load(candidate) if candidate else None, mode)
+    result = compare(g.history(token()), load(candidate) if candidate else None, mode)
     export(result, out)
     show({k: v for k, v in result.items() if k != "rows"})
 

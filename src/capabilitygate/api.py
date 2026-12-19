@@ -78,7 +78,7 @@ def create_app(g, dashboard=None, summary=None):
         if not g.audit(k)["valid"]:
             raise HTTPException(409, "Journal verification failed")
         try:
-            return replay(g.records(k, "decision"), candidate)
+            return replay(g.history(k), candidate)
         except ValueError:
             raise HTTPException(422, "Invalid policy") from None
 

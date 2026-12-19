@@ -45,10 +45,30 @@ def inspect(t, anchor=None):
             valid = True
         prev = checksum
         events.append(e)
+    for kind, event in (("decision", "evidence"), ("outcome", "completion")):
+        ordered = [e["decision"] for e in events if e["kind"] == event]
+        stored = [
+            r[0]
+            for r in t.db.execute(
+                "SELECT id FROM objects WHERE tenant=? AND kind=? ORDER BY rowid", (t.tenant, kind)
+            )
+        ]
+        if stored != ordered:
+            return events, False
     return events, valid
 
 
 class Evidence(Approvals):
+    def history(self, token, anchor=None):
+        """Verify and capture ordered decision rows under a single writer lock."""
+        with self.tx(token) as t:
+            _, valid = inspect(t, anchor)
+            t.event("verification", valid=valid)
+            if not valid:
+                t.db.commit()
+                raise PermissionError("Invalid evidence")
+            return t.items("decision")
+
     def audit(self, token, anchor=None):
         with self.tx(token) as t:
             try:
