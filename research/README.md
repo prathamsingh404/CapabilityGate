@@ -26,3 +26,15 @@ Run `uv run --no-project --python 3.12 python research/verify_inventory.py` from
 **Security review** · Read public documents as untrusted text. No paper repository code was executed. No PDF, private files, credentials or account details are included.
 
 **Status and next action** · PARTIAL. Reproduction and comprehensive artifact verification remain open. Next synthesize overlap, Asian references and engineering limits.
+
+## Checkpoint CG-R01
+
+**Objective and requirements** · Sections 3–6 and 37. Check overlap and document uncertainty.
+
+**Files and sources** · [Literature synthesis](literature_review.md), [citation map](citation_network.md), [Asian research](chinese_research.md), [repository ledger](artifacts.md), [scope](research_gaps.md), [research log](../RESEARCH_LOG.md). The linked sources include arXiv papers, proceedings, vendor documentation and repository files.
+
+**Implementation and tests** · Checked links among the new local documents with PowerShell Test-Path, inspected the Git diff and reran the offline inventory verifier.
+
+**Results and security** · No missing local targets, 122 unique records and 25 notes. Eleven repository samples were examined without executing their code. The scope distinguishes historical replay from enforcement and model evaluation.
+
+**Status and next action** · PARTIAL. Sparse archival coverage, unavailable pages and incomplete reproduction limit comparisons. Revisit these gaps before making claims of novelty.
