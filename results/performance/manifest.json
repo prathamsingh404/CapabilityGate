@@ -1,0 +1,32 @@
+{
+  "experiment_id": "1a34d05f611ed4239da97246010e9071",
+  "git_commit": "7b74ca2aa242fa18a99b798cecd803f0a59ed7c5",
+  "configuration_digest": "780cb7c9a60f9c333d964930462c7d736c9911542303bcabf2bac35733991924",
+  "configuration": {
+    "n": 1000,
+    "agents": 50,
+    "warmup": 10
+  },
+  "dataset_version": "one-record-v1",
+  "benchmark_version": "1",
+  "hardware_configuration": {
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "ram": 25062109184,
+    "cores": 16
+  },
+  "operating_system": "Windows-11-10.0.29728-SP0",
+  "python_version": "3.12.11 (main, Aug 18 2025, 19:17:54) [MSC v.1944 64 bit (AMD64)]",
+  "dependency_versions": {
+    "capabilitygate": "0.1.0",
+    "psutil": "7.2.2",
+    "pydantic": "2.14.4"
+  },
+  "model_identifier": null,
+  "model_configuration": null,
+  "random_seed": 42,
+  "start_time": "2026-12-19T12:39:18.750097+00:00",
+  "run_status": "SUCCESS",
+  "raw_result_location": "latency.json",
+  "policy_version": "3e1042cc00a2a8f2a821e4a26900eb26",
+  "end_time": "2026-12-19T12:39:29.183753+00:00"
+}
