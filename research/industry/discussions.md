@@ -1,9 +1,12 @@
 # Engineering questions from public discussions
 
-Reviewed 2026-12-19. Each link identifies an opened thread, screened for the question raised. The engineering checks are our interpretation. An issue may have been resolved. These are qualitative leads, without claims about prevalence or version-specific defects. A Lobsters thread on agent isolation could not be opened and is excluded.
+Reviewed 2026-12-19. Each link identifies an opened thread, screened for the question raised. The engineering checks are our interpretation. An issue may have been resolved. These are qualitative leads, without claims about prevalence or version-specific defects.
 
 | Venue | Topic | Candidate check |
 |---|---|---|
+| Lobsters | [Network isolation for agents](https://lobste.rs/s/u4bws9/bubblewrap_your_dev_env_agents) | Test what the sandbox allows at the network boundary. |
+| r/MachineLearning | [Final outputs and trajectories](https://www.reddit.com/r/MachineLearning/comments/1s4i6h5/d_why_evaluating_only_final_outputs_is_misleading/) | Observe committed effects independently of the answer. |
+| r/MachineLearning | [Instruction and data channels](https://www.reddit.com/r/MachineLearning/comments/1ukgwk1/a_systemlevel_approach_to_prompt_injection/) | Keep trusted task instructions separate from retrieved content. |
 | Hacker News | [Production MCP usage](https://news.ycombinator.com/item?id=49548600) | Record which transport and deployment each result covers. |
 | MCP discussion | [Tool permission specification](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/2498) | Define permissions for individual calls even if the tool catalog is static. |
 | MCP discussion | [Multi-tenant server clients](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/193) | Avoid process-global user identity on shared servers. |

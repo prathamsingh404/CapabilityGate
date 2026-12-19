@@ -1,5 +1,19 @@
 # Industry evidence and checkpoints
 
+Start with [the gap assessment](market_and_engineering_gaps.md), [profiles](company_profiles/authorization.md), [inventory](startup_inventory.csv) and [comparison](competitor_matrix.csv). Join by organization and scope. The inventory cites the principal source, secondary source if applicable and public project. See also [technical leaders](technical_leaders.md), [roles](engineering_job_analysis.md) and [upstream proposals](../../docs/upstream.md).
+
+The comparison describes documentary support only. **verified-supported** indicates that the reviewed source explicitly describes the feature at the stated scope. **partially-supported** marks a narrower mechanism or a broad claim whose binding or operational guarantees were unclear. **not-investigated** means the particular cell was left unresolved. No negative inference is justified. Licensing refers to the linked repository only, based on [GitHub metadata](oss.csv). Product and repository scopes can differ. Self-hosting requires evidence of a local deployment path. The provenance column concerns information origin, separate from identity lineage. Approval means per-action review, with independent evidence of exact digest binding left unassessed.
+
+## Checkpoint CG-I02
+
+**Objective and requirements** — Review overlapping products and technical work under §§3, 5, 6, 37 and 42. Files and sources are linked above.
+
+**Implementation and review** — Compare 42 organizations and projects, including all 32 named candidates in §5.1. Expanded to 26 discussion pages after accessing the full Lobsters URL and two r/MachineLearning threads. Screened eleven job descriptions. Investigated four additional replay projects. No live providers or job applications were used.
+
+**Checks** — Ran `git diff --cached --check -- research/industry docs/upstream.md`. In PowerShell, compared organization columns from `Import-Csv` on both tables, checked 42 rows and 17 comparison columns including identifiers, and checked HTTPS source prefixes.
+
+**Status** — PARTIAL. Ownership and product status remain provisional except where a dated event is supported. No source showed an independently benchmarked equivalence to the entire proposed experiment. Revisit exact versions and code paths before any head-to-head comparison. Next, evaluate the local fixtures.
+
 Access date for this directory is 2026-12-19 UTC. Evidence comes from public pages only. No customer data, competitor accounts, personal contact information or live tool destinations were used. Links describe a moving snapshot. Recheck before depending on a product or citing its current availability.
 
 ## Checkpoint CG-I01
