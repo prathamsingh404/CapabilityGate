@@ -1,0 +1,35 @@
+{
+  "count": 1000,
+  "agents": 50,
+  "full_ms": {
+    "p50": 10.7753,
+    "p95": 17.9001,
+    "p99": 27.1262
+  },
+  "authorization_ms": {
+    "p50": 4.543,
+    "p95": 8.346,
+    "p99": 13.814
+  },
+  "pdp_ms": {
+    "p50": 0.0016,
+    "p95": 0.003,
+    "p99": 0.0043
+  },
+  "burst_ms": {
+    "p50": 311.3407,
+    "p95": 892.7058,
+    "p99": 1005.1977
+  },
+  "descriptive_mean_interval_ms": [
+    11.5175913,
+    11.9600677
+  ],
+  "throughput": 85.0178464787541,
+  "cpu_percent": 66.4,
+  "rss_bytes": 45481984,
+  "growth_bytes": 5771264,
+  "replay_per_second": 33140.34604615191,
+  "newly_blocked": 1000,
+  "failures": 0
+}
