@@ -3,3 +3,30 @@
 ## Checkpoint CG-000 — Scope and research (partial)
 
 §§1–11,35–38,46. Reviewed both briefs, git ls-remote origin (empty), Get-CimInstance, uv python find 3.12, node -v and java -version. Saved master and brief. Verified initial primary links in docs/adr/001-scope.md. No executable runtime yet. Extended research tracked separately under research/. Restrict the core to isolated trusted fixtures. Next implement phase 3.
+
+## Checkpoint CG-003
+
+### Objective and implementation
+Lock local runtime and test dependencies and add cross-platform CI
+
+### Requirements and research consulted
+Phase 003 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+.gitattributes, .github/workflows/tests.yml, pyproject.toml, scripts/check.ps1, src/capabilitygate/__init__.py, tests/test_install.py, uv.lock
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+.                                                                        [100%]
+1 passed in 0.56s
+
+### Security review and unresolved issues
+Remote CI pending
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Implement scoped principals

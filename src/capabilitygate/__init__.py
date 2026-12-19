@@ -1,0 +1,1 @@
+"""CapabilityGate local authorization runtime."""
