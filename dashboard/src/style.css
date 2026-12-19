@@ -583,3 +583,24 @@ textarea {
     min-width: 130px;
   }
 }
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(194px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.measurements > div {
+  background: #f6f8f9;
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+dd {
+  font-size: 21px;
+  font-weight: 610;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

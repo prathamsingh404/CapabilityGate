@@ -179,7 +179,15 @@ export function Table({
 }
 
 const cols = "time tool resource outcome reason execution";
-function Overview({ d, go }: { d: Data; go: (s: string) => void }) {
+function Overview({
+  d,
+  go,
+  now,
+}: {
+  d: Data;
+  go: (s: string) => void;
+  now: number;
+}) {
   const rows = decisions(d);
   const pie = distribution(rows).map((x) => ({ ...x, fill: colors[x.name] }));
   const cards = [
@@ -198,9 +206,8 @@ function Overview({ d, go }: { d: Data; go: (s: string) => void }) {
     },
     {
       name: "Awaiting review",
-      value: d.approval.filter(
-        (x) => x.state === "PENDING" && x.expires > Date.now() / 1000,
-      ).length,
+      value: d.approval.filter((x) => x.state === "PENDING" && x.expires > now)
+        .length,
       Icon: Timer,
       page: "Approvals",
     },
@@ -436,15 +443,30 @@ function Bench({ data }: { data: Data["benchmark"] }) {
       <section className="panel pad">
         <h2>Synthetic performance run</h2>
         <p>Local results file, independent of tenant history.</p>
-        <pre>
-          {JSON.stringify(
-            Object.fromEntries(
-              Object.entries(data).filter(([, v]) => typeof v === "number"),
-            ),
-            null,
-            2,
+        <dl className="measurements">
+          {Object.entries({
+            count: "Sequential requests",
+            agents: "Concurrent agents",
+            throughput: "Requests per second",
+            replay_per_second: "Replays per second",
+            cpu_percent: "CPU (%)",
+            rss_bytes: "Resident memory (bytes)",
+            growth_bytes: "Storage growth (bytes)",
+            newly_blocked: "Newly blocked",
+            failures: "Failures",
+          }).map(([k, name]) =>
+            typeof data[k] === "number" ? (
+              <div key={k}>
+                <dt>{name}</dt>
+                <dd>
+                  {data[k].toLocaleString(undefined, {
+                    maximumFractionDigits: 3,
+                  })}
+                </dd>
+              </div>
+            ) : null,
           )}
-        </pre>
+        </dl>
         <details>
           <summary>Full measurement record</summary>
           <pre>{JSON.stringify(data, null, 2)}</pre>
@@ -594,6 +616,6 @@ export function View({
         </>
       );
     default:
-      return <Overview d={d} go={go} />;
+      return <Overview d={d} go={go} now={now} />;
   }
 }
