@@ -14,7 +14,7 @@ An operator can also test a proposed policy against recorded requests. Capabilit
 | --- | --- |
 | Understand the problem and what the project solved | [Problem statement](#problem-statement) · [What the experiments showed](#what-the-experiments-showed) |
 | Try it locally | [Quick start](#quick-start) · [Explore the console and replay](#explore-the-console-and-replay) |
-| Learn how a decision works | [How a call reaches a tool](#how-a-call-reaches-a-tool) · [Policy and identity](#policy-and-identity) · [Provenance and approvals](#provenance-and-approvals) |
+| See the whole pipeline and learn how a decision works | [End-to-end pipeline diagram](#end-to-end-pipeline-diagram) · [Policy and identity](#policy-and-identity) · [Provenance and approvals](#provenance-and-approvals) |
 | Integrate with it or review evidence | [Python, HTTP and MCP](#python-http-and-mcp) · [Audit journal and receipts](#audit-journal-and-receipts) · [What replay can answer](#what-replay-can-answer) |
 | Reproduce or scrutinize the results | [Verification and performance](#verification-and-performance) · [Security boundary](#security-boundary) · [Research and contribution](#research-and-contribution) |
 
@@ -161,25 +161,95 @@ The benchmarks view loads the checked-in machine-level performance summary separ
 
 ## How a call reaches a tool
 
+### End-to-end pipeline diagram
+
+Follow the numbered stages from setup to replay. Solid arrows show how requests and records move through the system. Dotted arrows show where the gateway reads configuration or writes evidence.
+
 ```mermaid
-flowchart TD
-  Agent[Untrusted agent] --> Transport[HTTP or MCP]
-  Transport --> Identity[Authenticate tenant and principal]
-  Identity --> Facts[Validate schema and resolve grant chain]
-  Facts --> Join[Join actor and task context]
-  Join --> PDP[Evaluate policy and consent]
-  PDP -->|DENY or ERROR| Stop[No dispatch]
-  PDP -->|REQUIRE_APPROVAL| Queue[Pending review]
-  Queue -->|New request with approval| Identity
-  PDP -->|ALLOW on execution request| Reserve[Consume consent and reserve budgets]
-  Reserve --> Dispatch[Controlled fixture adapter]
-  Dispatch --> Outcome[Outcome and lineage]
-  PDP --> Evidence[Decision evidence]
-  Outcome --> Journal[SQLite audit journal]
-  Evidence --> Journal
-  Journal --> History[Verified historical snapshots]
-  History --> Compare[Offline policy comparison]
+flowchart TB
+  Admin["1 · Administrator<br/>Creates tenant, sessions and fixture data<br/>Issues grants and activates policy"]
+  Agent["2 · Agent or service<br/>Submits session, grant, task, tool and resource<br/>May include payload and approval ID"]
+  State[("Protected SQLite state<br/>Identities, grants, budgets and policy<br/>Tool registry, labels and context")]
+  Entry["Loopback HTTP or SDK · MCP<br/>Local CLI for trusted operators"]
+  Gate["3 · Live gateway<br/>Validate the action and resolve its authority<br/>Check policy, sensitivity and consent"]
+  Stop["Return without dispatch<br/>Deny, error, preview or pending approval"]
+  Adapter["4 · Dispatch an allowed live call<br/>Charge usage and run a synthetic tool<br/>Record execution and any new lineage"]
+  Journal[("5 · Tenant journal<br/>Authentication, decisions and outcomes")]
+  Verified["Verify the chain and recorded decisions"]
+  Inspect["Operator inspection<br/>Console, CLI, receipts and lineage"]
+  Replay["6 · Offline policy replay<br/>Compare verified facts with a candidate<br/>Export decisions and changed reasons"]
+
+  Admin --> State
+  State -.-> Gate
+  Agent --> Entry --> Gate
+  Gate -->|"No dispatch"| Stop
+  Gate -->|"Allowed live request"| Adapter
+  Gate -.-> Journal
+  Adapter -.-> Journal
+  Journal --> Verified
+  Verified --> Inspect
+  Verified --> Replay
+
+  classDef blue fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef green fill:#dcfce7,stroke:#15803d,color:#052e16
+  classDef amber fill:#fef3c7,stroke:#b45309,color:#422006
+  class State,Gate,Journal,Verified,Inspect,Replay blue
+  class Adapter green
+  class Stop amber
 ```
+
+An **approval** connects two separate requests. The first returns a pending approval ID. After review, the agent submits the same action with the ID through the ordinary entry point. The gateway then uses the current policy, grant and context. Rejection, cancellation or expiry leaves the action without consent. **Replay** follows a separate path from verified records to a report. The protected state and tenant journal are drawn separately to show their roles. Both live in the same SQLite database.
+
+### Inside the live gateway
+
+The writer lock spans authentication through transaction completion. An invalid session stops at access rejection. Schema, grant, policy and evaluator failures take the branch without dispatch. A reviewer acts between requests. The gateway releases the lock when it returns an approval ID, and the later submission acquires a new lock.
+
+```mermaid
+flowchart TB
+  Begin["Open transaction<br/>Acquire SQLite writer lock"]
+  Auth{"Valid session and role?"}
+  Reject["Reject access"]
+  Check["Validate schema and tool registration<br/>Check exact scope and live grant chain<br/>Check time, call and byte budgets"]
+  Label["Join source, actor and task labels"]
+  Evaluate["Apply active rules and clearance<br/>Check action-bound consent<br/>Optional OPA agreement"]
+  Record["Record decision and evidence"]
+  Branch{"Outcome and call type?"}
+  Stop["DENY, ERROR or any preview<br/>Return without dispatch"]
+  Pending["Live call requires approval<br/>Return pending ID for a separate reviewer"]
+  Next["If approved, resubmit at the top<br/>The next call checks current state"]
+  Reserve["Live call allowed<br/>Charge grant and ancestors<br/>Consume approval if supplied"]
+  Execute["Dispatch synthetic tool<br/>Validate adapter result"]
+  Success["Success<br/>Record outcome and lineage"]
+  Failure["Failure or uncertainty<br/>Roll back adapter savepoint<br/>Record outcome"]
+  Done["Commit and return result"]
+
+  Begin --> Auth
+  Auth -->|"No"| Reject
+  Auth -->|"Yes"| Check
+  Check --> Label --> Evaluate --> Record --> Branch
+  Branch --> Stop
+  Branch --> Pending --> Next
+  Branch --> Reserve --> Execute
+  Execute --> Success --> Done
+  Execute --> Failure --> Done
+
+  classDef blue fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef green fill:#dcfce7,stroke:#15803d,color:#052e16
+  classDef amber fill:#fef3c7,stroke:#b45309,color:#422006
+  classDef red fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+  class Begin,Record,Stop blue
+  class Reserve,Execute,Success,Done green
+  class Auth,Branch,Pending,Next amber
+  class Reject,Failure red
+```
+
+| Follow this path | What you should see |
+| --- | --- |
+| **Read the assigned report** | The session and read grant match. The adapter returns the record, and the gateway carries its confidential label into the principal and task contexts. |
+| **Send to a public destination** | The grant may cover the destination, but its clearance is below the effective label. The decision is `DENY · FLOW`. No mailbox entry is written. |
+| **Send to the cleared desk** | Policy requires review. The first real send returns `REQUIRE_APPROVAL`. After an approver approves it, the new request returns through authentication and current policy checks before it can write one inbox entry. |
+| **Preview an allowed read** | The gateway records `ALLOW` with `NOT_DISPATCHED`. The adapter and budget-debit steps are skipped. |
+| **Compare a stricter policy** | Verification supplies recorded facts to replay. The resulting transition report describes which decisions would change. No execution receipt is created for a replay result. |
 
 The **policy decision point** answers whether trusted facts satisfy the active rules. The **enforcement point** resolves those facts and controls dispatch. The agent supplies a request. The gateway authenticates the actor and looks up grants, usage, effective classification and policy itself. For example, adding a self-asserted sensitivity field to the request fails schema validation. [Policy evaluator](src/capabilitygate/policy.py) · [Enforcement point](src/capabilitygate/gate.py)
 
