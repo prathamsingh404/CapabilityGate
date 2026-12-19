@@ -1,1 +1,11 @@
-# KNOWN_ISSUES - Phase 0 in progress. All requirements pending verification.
+# Limitations and open work
+
+- This is a research preview. The trusted operator, OS, clock, private directory, service process, installed SDKs and admin account are security dependencies. Python code with equivalent privileges can bypass dispatch. No hardened sandbox, distributed authority, federation or production tool credentials are supplied.
+- Protect the local database and operator token. Losing the last live administrator session leaves no supported recovery path. Sessions use one role per principal. Clock rollback can invalidate time assumptions.
+- There is no rate limiter, storage quota or history retention job. Only local synthetic payloads are bounded. Spamming denied attempts still generates evidence. SQLite serializes writers. A transport timeout can leave a committed operation. Reconcile before retrying. Static built-ins default to enabled but require policy and a grant.
+- A local actor with write access can reconstruct an unanchored hash chain. Evidence exports require outside key management. Metadata, equality and timing can leak information. No data-at-rest encryption is supplied.
+- Taint may overblock unrelated actions. Integrity is recorded separately but does not gate flow. Cross-channel disclosure, agent collusion outside the gateway and semantic leakage remain possible. Approvers see redacted fields. A secure human review channel is the operator's responsibility.
+- Mode C simulates shared counters. It retains prior labels, requests, read availability and external facts. Policy changes that alter future input, approval or control flow require a new trace. Old approval rows may retain their stored state until resolution or use.
+- MCP discovery is refreshed on restart. HTTP is one local session per server. Console refresh is manual. Tenant categories can reflect adjacent transactions. There is no production SSO, full upstream proxy, live PostgreSQL backend, managed key service, comprehensive telemetry or schema migration framework.
+- Fixed-plan AgentDojo uses privileged ground truth. The prompt comparator covers one local variant. B8 is unsupported. Workflow completion was measured only for B7. The handle comparator is an oracle. See [synthetic limitations](benchmarks/synthetic/README.md).
+- Docker execution was unverified on this Windows host. Starlette emitted a TestClient deprecation warning. External security review, long-running load and broader research validation remain open.
