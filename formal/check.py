@@ -46,6 +46,7 @@ def check(java, jar, name, old, new, invariant, mutant):
                 name,
             ],
             cwd=work,
+            check=False,
             capture_output=True,
             text=True,
             timeout=120,
