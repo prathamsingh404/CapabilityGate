@@ -57,3 +57,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Bound delegated authority
+
+## Checkpoint CG-004b
+
+### Objective and implementation
+Limit scoped grants and check every delegated ancestor
+
+### Requirements and research consulted
+Phase 004b in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/grants.py, tests/test_grants.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+....                                                                     [100%]
+4 passed in 1.48s
+
+### Security review and unresolved issues
+Three delegation edges at most
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Implement pure policy evaluator
