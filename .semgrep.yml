@@ -1,0 +1,26 @@
+rules:
+  - id: avoid-dynamic-execution
+    message: Never interpret tool arguments as executable code
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: os.system(...)
+      - pattern: subprocess.run(..., shell=True, ...)
+  - id: preserve-sql-parameters
+    message: Keep request data in SQLite bind parameters
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - pattern: $DB.execute($A + $B, ...)
+  - id: no-execution-during-replay
+    message: Replay must never invoke the gateway or adapter
+    paths:
+      include: ["**/replay.py"]
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: $G.call(...)
+      - pattern: $G._dispatch(...)
