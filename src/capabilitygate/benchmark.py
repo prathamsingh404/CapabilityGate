@@ -39,7 +39,9 @@ def run(directory, n=1000, agents=50):
     cfg = {"n": n, "agents": agents, "warmup": 10}
     process = psutil.Process()
     hardware = {
-        "cpu": platform.processor(), "ram": psutil.virtual_memory().total, "cores": psutil.cpu_count()
+        "cpu": platform.processor(),
+        "ram": psutil.virtual_memory().total,
+        "cores": psutil.cpu_count(),
     }
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
