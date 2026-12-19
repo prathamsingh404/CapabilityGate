@@ -138,3 +138,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Propagate context labels
+
+## Checkpoint CG-007
+
+### Objective and implementation
+Join actor and task sensitivity and record lineage for successful calls
+
+### Requirements and research consulted
+Phase 007 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/flow.py, src/capabilitygate/gate.py, tests/conftest.py, tests/test_flow.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+................                                                         [100%]
+16 passed in 2.24s
+
+### Security review and unresolved issues
+Fixed test helper task mismatch. Context overtaint remains possible
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Bind and consume one-time approvals

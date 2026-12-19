@@ -2,7 +2,7 @@ import time
 
 from pydantic import ValidationError
 
-from .adapters import Fixtures
+from .flow import Flow, join, record
 from .grants import READS, chain
 from .policy import Action, Decision, decide, validate
 from .storage import digest, uid
@@ -46,7 +46,7 @@ def facts(t, a):
     }
 
 
-class Gate(Fixtures):
+class Gate(Flow):
     def call(self, token, request, *, evaluate=False):
         start = time.perf_counter_ns()
         with self.tx(token, ("agent", "service")) as t:
@@ -60,6 +60,7 @@ class Gate(Fixtures):
             try:
                 a = Action.model_validate(request)
                 family, snapshot = facts(t, a)
+                join(t, a, snapshot)
                 action_hash = digest(
                     [
                         t.tenant,
@@ -81,7 +82,7 @@ class Gate(Fixtures):
                 outcome, reason = decide(p, snapshot)
             except (ValidationError, UnicodeError):
                 outcome, reason = "DENY", "SCHEMA"
-            except Exception:
+            except Exception:  # noqa: BLE001 - boundary fails closed
                 outcome, reason = "ERROR", "EVALUATION"
             duration = (time.perf_counter_ns() - start) // 1000
             event = t.event(
@@ -138,8 +139,9 @@ class Gate(Fixtures):
                         or (a.tool in READS and len(output.encode()) != snapshot["size"])
                     ):
                         raise ValueError("Adapter output")
+                    record(t, a, snapshot, key)
                     execution = "SUCCEEDED"
-                except Exception:
+                except Exception:  # noqa: BLE001 - boundary fails closed
                     t.db.execute("ROLLBACK TO adapter")
                     output = None
                     execution = "OUTCOME_UNKNOWN" if a.tool == "http.get" else "FAILED"

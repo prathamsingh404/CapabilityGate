@@ -17,4 +17,4 @@ def env(tmp_path):
 def request(g, a, u, tool="database.read", **changes):
     spec = {"tool": tool, "task": "job", "resources": ["record"]} | changes
     cap = g.issue(a, u, spec)
-    return {"tool": tool, "task": "job", "grant": cap, "resource": "record"}
+    return {"tool": tool, "task": spec["task"], "grant": cap, "resource": "record"}
