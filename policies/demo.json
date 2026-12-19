@@ -1,0 +1,1 @@
+{"allow":["database.read","email.send"],"approval":["email.send"],"clearance":{"desk":2}}

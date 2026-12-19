@@ -84,3 +84,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Implement pure policy evaluator
+
+## Checkpoint CG-005
+
+### Objective and implementation
+Version and validate restrictive policies separately from dispatch
+
+### Requirements and research consulted
+Phase 005 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+policies/demo.json, policies/tight.json, src/capabilitygate/grants.py, src/capabilitygate/policy.py, tests/test_grants.py, tests/test_policy.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+.....                                                                    [100%]
+5 passed in 1.49s
+
+### Security review and unresolved issues
+Only fixed grammar supported
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Exercise real synthetic operations

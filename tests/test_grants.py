@@ -16,20 +16,20 @@ def test_delegate(tmp_path):
     a = g.init("one")
     p, k = g.create(a, "agent", "one")
     q, _ = g.create(a, "agent", "two")
-    s = dict(
-        task="t",
-        tool="database.read",
-        resources=["a"],
-        delegate=True,
-        approval=True,
-        expires=int(g.clock()) + 500,
-    )
+    s = {
+        "task": "t",
+        "tool": "database.read",
+        "resources": ["a"],
+        "delegate": True,
+        "approval": True,
+        "expires": int(g.clock()) + 500,
+    }
     parent = g.issue(a, p, s)
     for change in [
-        dict(resources=["b"]),
-        dict(approval=False),
-        dict(tool="database.write"),
-        dict(expires=s["expires"] + 1),
+        {"resources": ["b"]},
+        {"approval": False},
+        {"tool": "database.write"},
+        {"expires": s["expires"] + 1},
     ]:
         with pytest.raises(PermissionError):
             g.issue(k, q, s | change, parent)
