@@ -219,3 +219,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Confirm stdio MCP interoperability
+
+## Checkpoint CG-010
+
+### Objective and implementation
+Return typed structured MCP results and verify stdio subprocess
+
+### Requirements and research consulted
+Phase 010 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/mcp_server.py, tests/test_mcp.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+....................                                                     [100%]
+20 passed in 6.15s
+
+### Security review and unresolved issues
+Plain dict failed structured output check, fixed with Decision. Discovery snapshot at launch
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Build replay
