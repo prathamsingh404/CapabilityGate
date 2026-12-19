@@ -13,5 +13,15 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked --python 3.12
       - run: uv run ruff check src tests
-      - run: uv run pytest --cov=capabilitygate
+      - run: uv run pytest tests formal/test_refinement.py benchmarks/synthetic --cov=capabilitygate
       - run: uv run cg demo
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm --prefix dashboard ci --ignore-scripts
+      - run: npm --prefix dashboard test
+      - run: npm --prefix dashboard run build

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the software revision and experiment manifest when using these results."
+title: CapabilityGate
+version: 0.1.0
+authors:
+  - name: CapabilityGate contributors
+license: Apache-2.0
+repository-code: "https://github.com/prathamsingh404/CapabilityGate"
+type: software
