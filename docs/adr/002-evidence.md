@@ -1,0 +1,7 @@
+# Decision record · Why frozen replay and rollback journaling
+
+[Helio](https://github.com/gethelio/helio/blob/main/docs/policy-simulate.md), [BranchLab](https://github.com/jlov7/branchlab), [Ponte](https://ponte.ai/) and the [literature](../../research/literature_review.md) provide direct and adjacent precedents for policy simulation. We selected the narrower task of relating replayable, redacted facts to independently checked fixture effects. This decision makes it possible to separate a historical policy comparison from a new agent run.
+
+For the initial runtime, the writer lock provides one ordering rule for revocation, consent and budget changes. The SQLite [transaction semantics](https://www.sqlite.org/lang_transaction.html) support this approach. A [WAL run](../../results/wal/summary.json) had slower sequential service than the [rollback journal](../../results/performance/summary.json) under the open-per-transaction implementation. The small improvement in burst tail latency did not justify retaining the change for this local workload. No conclusion follows about other connection lifecycles.
+
+Use direct Python evaluation to keep the basic install self-contained. Support the same fixed rules through optional OPA agreement. Rego does not own identity or execution. The [comparison](../../scripts/compare_opa.py) exercises validated facts, excluding malformed arbitrary Rego inputs.
