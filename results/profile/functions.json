@@ -1,0 +1,240 @@
+[
+  {
+    "function": "profile_runtime.py step",
+    "line": 28,
+    "calls": 100,
+    "own_ms": 8.192400000000001,
+    "cumulative_ms": 2653.3259
+  },
+  {
+    "function": "storage.py tx",
+    "line": 104,
+    "calls": 600,
+    "own_ms": 18.3795,
+    "cumulative_ms": 2181.5752
+  },
+  {
+    "function": "gate.py call",
+    "line": 58,
+    "calls": 200,
+    "own_ms": 21.4447,
+    "cumulative_ms": 1887.8285
+  },
+  {
+    "function": "~ <method '__exit__' of 'sqlite3.Connection' objects>",
+    "line": 0,
+    "calls": 300,
+    "own_ms": 971.2786000000001,
+    "cumulative_ms": 971.2786000000001
+  },
+  {
+    "function": "approvals.py resolve",
+    "line": 48,
+    "calls": 100,
+    "own_ms": 3.3768000000000002,
+    "cumulative_ms": 757.305
+  },
+  {
+    "function": "~ <method 'execute' of 'sqlite3.Connection' objects>",
+    "line": 0,
+    "calls": 7100,
+    "own_ms": 644.5711000000001,
+    "cumulative_ms": 644.5711000000001
+  },
+  {
+    "function": "~ <built-in method _sqlite3.connect>",
+    "line": 0,
+    "calls": 300,
+    "own_ms": 581.1862,
+    "cumulative_ms": 600.0604000000001
+  },
+  {
+    "function": "storage.py event",
+    "line": 72,
+    "calls": 1300,
+    "own_ms": 15.987400000000003,
+    "cumulative_ms": 492.73870000000005
+  },
+  {
+    "function": "storage.py put",
+    "line": 57,
+    "calls": 1000,
+    "own_ms": 2.8628,
+    "cumulative_ms": 137.3076
+  },
+  {
+    "function": "storage.py get",
+    "line": 51,
+    "calls": 2700,
+    "own_ms": 9.3672,
+    "cumulative_ms": 119.0648
+  },
+  {
+    "function": "storage.py encode",
+    "line": 34,
+    "calls": 4700,
+    "own_ms": 7.1554,
+    "cumulative_ms": 118.13000000000001
+  },
+  {
+    "function": "approvals.py change",
+    "line": 5,
+    "calls": 300,
+    "own_ms": 2.5371,
+    "cumulative_ms": 98.38150000000002
+  },
+  {
+    "function": "storage.py digest",
+    "line": 38,
+    "calls": 2400,
+    "own_ms": 7.9013,
+    "cumulative_ms": 92.449
+  },
+  {
+    "function": "~ <method 'close' of 'sqlite3.Connection' objects>",
+    "line": 0,
+    "calls": 300,
+    "own_ms": 56.765600000000006,
+    "cumulative_ms": 56.765600000000006
+  },
+  {
+    "function": "approvals.py pending",
+    "line": 26,
+    "calls": 100,
+    "own_ms": 0.6786,
+    "cumulative_ms": 42.6922
+  },
+  {
+    "function": "gate.py facts",
+    "line": 13,
+    "calls": 200,
+    "own_ms": 4.305300000000001,
+    "cumulative_ms": 29.138700000000004
+  },
+  {
+    "function": "flow.py record",
+    "line": 17,
+    "calls": 100,
+    "own_ms": 1.2104000000000001,
+    "cumulative_ms": 27.824400000000004
+  },
+  {
+    "function": "storage.py uid",
+    "line": 30,
+    "calls": 1700,
+    "own_ms": 3.6103000000000005,
+    "cumulative_ms": 17.640800000000002
+  },
+  {
+    "function": "grants.py chain",
+    "line": 33,
+    "calls": 200,
+    "own_ms": 1.6664,
+    "cumulative_ms": 17.5154
+  },
+  {
+    "function": "flow.py join",
+    "line": 7,
+    "calls": 200,
+    "own_ms": 3.811,
+    "cumulative_ms": 17.1744
+  },
+  {
+    "function": "main.py model_validate",
+    "line": 748,
+    "calls": 400,
+    "own_ms": 1.1864,
+    "cumulative_ms": 13.843300000000001
+  },
+  {
+    "function": "~ <method 'fetchone' of 'sqlite3.Cursor' objects>",
+    "line": 0,
+    "calls": 4300,
+    "own_ms": 10.751800000000001,
+    "cumulative_ms": 10.751800000000001
+  },
+  {
+    "function": "approvals.py consent",
+    "line": 10,
+    "calls": 100,
+    "own_ms": 0.5427000000000001,
+    "cumulative_ms": 7.919800000000001
+  },
+  {
+    "function": "policy.py validate",
+    "line": 41,
+    "calls": 200,
+    "own_ms": 1.5369000000000002,
+    "cumulative_ms": 6.942100000000001
+  },
+  {
+    "function": "main.py __init__",
+    "line": 270,
+    "calls": 200,
+    "own_ms": 0.4751000000000001,
+    "cumulative_ms": 6.313
+  },
+  {
+    "function": "main.py model_dump",
+    "line": 472,
+    "calls": 200,
+    "own_ms": 0.5385,
+    "cumulative_ms": 4.3962
+  },
+  {
+    "function": "adapters.py _dispatch",
+    "line": 82,
+    "calls": 100,
+    "own_ms": 0.4035,
+    "cumulative_ms": 3.5681000000000003
+  },
+  {
+    "function": "flow.py <genexpr>",
+    "line": 10,
+    "calls": 600,
+    "own_ms": 0.34320000000000006,
+    "cumulative_ms": 0.49760000000000004
+  },
+  {
+    "function": "gate.py <genexpr>",
+    "line": 34,
+    "calls": 400,
+    "own_ms": 0.46830000000000005,
+    "cumulative_ms": 0.46830000000000005
+  },
+  {
+    "function": "policy.py decide",
+    "line": 48,
+    "calls": 200,
+    "own_ms": 0.4554,
+    "cumulative_ms": 0.4554
+  },
+  {
+    "function": "flow.py <genexpr>",
+    "line": 13,
+    "calls": 600,
+    "own_ms": 0.2936,
+    "cumulative_ms": 0.43200000000000005
+  },
+  {
+    "function": "storage.py __init__",
+    "line": 48,
+    "calls": 300,
+    "own_ms": 0.2988,
+    "cumulative_ms": 0.2988
+  },
+  {
+    "function": "policy.py <genexpr>",
+    "line": 43,
+    "calls": 200,
+    "own_ms": 0.14770000000000003,
+    "cumulative_ms": 0.14770000000000003
+  },
+  {
+    "function": "storage.py require",
+    "line": 42,
+    "calls": 200,
+    "own_ms": 0.073,
+    "cumulative_ms": 0.073
+  }
+]
