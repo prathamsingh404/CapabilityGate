@@ -96,8 +96,6 @@ class Store:
         self.path, self.clock = path, clock
         with closing(sqlite3.connect(path)) as db:
             db.executescript("""
-            PRAGMA journal_mode=WAL;
-            PRAGMA synchronous=FULL;
             CREATE TABLE IF NOT EXISTS objects(tenant TEXT,kind TEXT,id TEXT,body TEXT,PRIMARY KEY(tenant,kind,id));
             CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY,tenant TEXT,actor TEXT,expiry INTEGER);
             CREATE TABLE IF NOT EXISTS journal(tenant TEXT,seq INTEGER,body TEXT,hash TEXT,PRIMARY KEY(tenant,seq));
@@ -106,7 +104,6 @@ class Store:
     @contextmanager
     def tx(self, token, roles=("admin",), bootstrap=None):
         with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
-            db.execute("PRAGMA synchronous=FULL")
             db.execute("BEGIN IMMEDIATE")
             now = int(self.clock())
             if bootstrap:
