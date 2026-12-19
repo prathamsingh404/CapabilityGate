@@ -1,14 +1,33 @@
-# Project state
+# CapabilityGate project state
 
-Phase 2. Core references inspected, extended literature and industry inventories in progress. Scope and trust boundary in docs/adr/001-scope.md. Next implement scaffold, registry, grants, policy and dispatch. No runtime evidence yet.
-Phase 003 — Lock local runtime and test dependencies and add cross-platform CI. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Remote CI pending. Next — Implement scoped principals.
-Phase 004a — Authenticate opaque expiring sessions and separate tenant roles. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Trusted local bootstrap and clock. Next — Bound delegated authority.
-Phase 004b — Limit scoped grants and check every delegated ancestor. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Three delegation edges at most. Next — Implement pure policy evaluator.
-Phase 005 — Version and validate restrictive policies separately from dispatch. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Only fixed grammar supported. Next — Exercise real synthetic operations.
-Phase 006 — Serialize dispatch, usage and receipts across eight synthetic operations. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Private trusted storage only and no arbitrary networking. Next — Propagate context labels.
-Phase 007 — Join actor and task sensitivity and record lineage for successful calls. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Fixed test helper task mismatch. Context overtaint remains possible. Next — Bind and consume one-time approvals.
-Phase 008 — Bind consent to canonical action, source version and context under writer lock. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Redacted arguments require an independent review channel. Next — Verify journal and sign portable evidence.
-Phase 009 — Verify journal linkage and export Ed25519 signed decision and outcome evidence. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — External retention of trusted checkpoints required. Next — Confirm stdio MCP interoperability.
-Phase 010 — Return typed structured MCP results and verify stdio subprocess. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Plain dict failed structured output check, fixed with Decision. Discovery snapshot at launch. Next — Build replay.
-Phase 011 — Compare immutable action histories with fixed or simulated budgets and export deltas. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Simulation freezes provenance and actions. Changed policy digest voids consent. Next — Validate lifecycle and prepare measurements.
-Phase 013 — Measure SQLite dispatch, concurrent agents and deny-all replay with raw timings. Checks passed within the scope of IMPLEMENTATION_LOG. Remaining concern — Single-machine descriptive sample. Next — Profile and verify measurements.
+## Current phase
+
+Phase 20 research preview. All phases have an implementation, experiment or scoped assessment. See REQUIREMENTS_MATRIX.md for partial coverage. GitHub Actions status belongs to the pushed commit.
+
+## Confirmed requirements and completed components
+
+The original briefs, trust boundary, local identity and authority path, eight operations, policy and OPA comparison, flow, consent, audit, MCP, replay, SDK, console, formal models and research evidence are present. The README is the entry point.
+
+## Tests and unresolved checks
+
+A separate environment passed 45 core, formal refinement and synthetic tests together. Eight AgentLedger integration tests passed separately. Two console tests and browser checks passed. One Starlette deprecation warning remains. Docker was unavailable and Ubuntu WSL failed to attach its disk. No external certification or production provider was attempted.
+
+## Decisions and research
+
+See docs/adr and research/README.md. Prior systems already offer simulation and overlapping controls. The default uses the rollback journal after an unfavorable sequential WAL result. Mode C only simulates budgets.
+
+## Security and evidence
+
+All 20 invariant rows point to checks and limits. Results live in results/synthetic/study, results/performance, results/wal, results/profile, benchmarks/agentdojo and formal. The default runtime prevented 106 prohibited actions and blocked four legitimate ones in the controlled corpus. See reports/final_audit.md for scope.
+
+## Next five engineering tasks
+
+1. Test precise typed references on transformations outside the verbatim oracle.
+2. Repeat contention measurements with matched connection lifecycles.
+3. Design and qualify an independent policy source for AgentDojo.
+4. Compare a compatible third-party gateway on matched fixtures.
+5. Add a tested container deployment boundary and external review before wider use.
+
+## Files to reread
+
+AGENTS.md, MASTER_SPEC.md, PROJECT_BRIEF.md, REQUIREMENTS_MATRIX.md, KNOWN_ISSUES.md, docs/threat_model.md, docs/security_invariants.md, docs/adr, reports/final_audit.md and current Git changes.

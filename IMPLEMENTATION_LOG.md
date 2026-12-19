@@ -300,3 +300,19 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Profile and verify measurements
+
+## Checkpoints CG-012 through CG-020
+
+Checkpoints for focused investigations are kept with the files they verify. The commits include overlapping work by separate contributors. In particular 7826b41 also introduced the initial models and 7b74ca2 included initial AgentDojo files. Later commits supplied their execution evidence.
+
+| Phase | Objective, files and source evidence | Executed checks and observed status | Remaining risk and next step |
+| --- | --- | --- | --- |
+| 12 | §22 formal/README.md and formal/results.json | TLC checked 2,984 and 164 distinct states. Three refinement tests pass | Bounded only. Expand schedules |
+| 13–15 | §§27–32 benchmarks/synthetic/README.md and benchmarks/agentdojo/README.md | Synthetic verify.py reconciled 2,880 rows. AgentDojo check_results.py checked 63 trials | Partial. B8 missing and fixed plans use oracle knowledge |
+| 16 | §33 src/capabilitygate/benchmark.py and scripts/profile_runtime.py | cg benchmark, 1,000 sequential samples and 50 concurrent principals. Profiled 100 reviewed reads | WAL regressed sequential results. Retest connection reuse |
+| 17 | §25 examples/agentledger/README.md | Eight tests with actual sibling project | One scoped provider. Expand provider recovery cases |
+| 18 | §§23–26 dashboard/README.md and scripts/smoke.py | Two UI tests, eleven browser pages and live SDK calls passed | Manual refresh, no remote identity federation |
+| 19 | §§39–42 reports/research_report.md and docs/reproducibility.md | uv run python scripts/generate_report.py --check passed | Compare independent baselines |
+| 20 | §§43–46 reports/independent_review.md and reports/final_audit.md | Fresh environment 45 passed, zero skips. Four Python mutations detected. Two replay defects fixed | Partial. Container unverified. Read KNOWN_ISSUES before expanding deployment |
+
+The narrow gate checks passed. The remaining research, deployment and third-party review limits are explicit. Critical findings were addressed before delivery. Full commands and reproduction paths are in the documents above.
