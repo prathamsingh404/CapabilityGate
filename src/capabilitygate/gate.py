@@ -52,6 +52,8 @@ def facts(t, a):
 
 
 class Gate(Evidence):
+    opa = None
+
     def call(self, token, request, *, evaluate=False):
         start = time.perf_counter_ns()
         with self.tx(token, ("agent", "service")) as t:
@@ -89,6 +91,11 @@ class Gate(Evidence):
                     if not consent(t, a, snapshot, v, action_hash, evaluate):
                         snapshot["failure"] = "APPROVAL_INVALID"
                 outcome, reason = decide(p, snapshot)
+                if self.opa is not None:
+                    from .opa import check
+
+                    if check(self.opa, p, [snapshot]) != [outcome]:
+                        raise RuntimeError("Inconsistent policy")
                 if outcome == "REQUIRE_APPROVAL" and not evaluate:
                     approval = pending(t, a, snapshot, v, action_hash)
             except (ValidationError, UnicodeError):
