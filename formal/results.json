@@ -1,0 +1,132 @@
+{
+  "start": "2026-12-19T12:36:44.598353+00:00",
+  "end": "2026-12-19T12:36:54.274938+00:00",
+  "commit": "c1e452e8793f6a79d4d25c815d82416e457ec517",
+  "platform": "Windows-11-10.0.29728-SP0",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "jar_sha256": "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7",
+  "seed": 42,
+  "results": [
+    {
+      "model": "CapabilityLifecycle",
+      "config": [
+        "CONSTANTS",
+        "  Workers = {w1,w2,w3}",
+        "  Budget = 2",
+        "SPECIFICATION Spec",
+        "INVARIANTS NoExpansion Isolated Accounting",
+        "PROPERTY Safety"
+      ],
+      "source_sha256": "15054ee5c1fe5a08a809671786d13729e0b0655a2922ac433d8bedda700ea0a7",
+      "replacement": null,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "result": "Model checking completed. No error has been found.",
+      "generated": 34809,
+      "distinct": 2984,
+      "counterexample": []
+    },
+    {
+      "model": "ApprovalLifecycle",
+      "config": [
+        "CONSTANT Workers = {w1,w2,w3}",
+        "SPECIFICATION Spec",
+        "INVARIANTS SingleUse Bound Current",
+        "PROPERTIES Safety EventuallyClosed"
+      ],
+      "source_sha256": "2eb3324eb16e061c9f6372e1e219ac09818a0e15d51675eab121ed547f91c4fa",
+      "replacement": null,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "result": "Model checking completed. No error has been found.",
+      "generated": 777,
+      "distinct": 164,
+      "counterexample": []
+    },
+    {
+      "model": "CapabilityLifecycle",
+      "config": [
+        "CONSTANTS",
+        "  Workers = {w1,w2,w3}",
+        "  Budget = 2",
+        "SPECIFICATION Spec",
+        "INVARIANTS NoExpansion Isolated Accounting",
+        "PROPERTY Safety"
+      ],
+      "source_sha256": "3e84318f603aff0e5243d3a388de6a4f1dbd5ab9abb39cd91dbf193c3df6bcb8",
+      "replacement": [
+        "tenant = 1",
+        "TRUE"
+      ],
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "result": "Invariant Isolated is violated",
+      "generated": 51,
+      "distinct": 17,
+      "counterexample": [
+        "State 1: <Initial predicate>",
+        "/\\ usedBy = {}",
+        "/\\ scope = [root |-> {}, child |-> {}]",
+        "/\\ remaining = 2",
+        "/\\ waiting = {w1, w2, w3}",
+        "/\\ phase = [root |-> \"absent\", child |-> \"absent\"]",
+        "/\\ served = {}",
+        "State 2: <Issue(\"root\",{\"a\", \"b\"}) line 21, col 5 to line 26, col 55 of module CapabilityLifecycle>",
+        "/\\ usedBy = {}",
+        "/\\ scope = [root |-> {\"a\", \"b\"}, child |-> {}]",
+        "/\\ remaining = 2",
+        "/\\ waiting = {w1, w2, w3}",
+        "/\\ phase = [root |-> \"live\", child |-> \"absent\"]",
+        "/\\ served = {}",
+        "State 3: <Attempt(w1,\"root\",2,\"a\") line 35, col 5 to line 44, col 51 of module CapabilityLifecycle>",
+        "/\\ usedBy = {}",
+        "/\\ scope = [root |-> {\"a\", \"b\"}, child |-> {}]",
+        "/\\ remaining = 1",
+        "/\\ waiting = {w2, w3}",
+        "/\\ phase = [root |-> \"live\", child |-> \"absent\"]",
+        "/\\ served = {[who |-> w1, grant |-> \"root\", tid |-> 2, rid |-> \"a\"]}"
+      ]
+    },
+    {
+      "model": "ApprovalLifecycle",
+      "config": [
+        "CONSTANT Workers = {w1,w2,w3}",
+        "SPECIFICATION Spec",
+        "INVARIANTS SingleUse Bound Current",
+        "PROPERTIES Safety EventuallyClosed"
+      ],
+      "source_sha256": "1495f50aea45000a2fb82b76594c552e85178a562e426a2ca33a89acffe7ef76",
+      "replacement": [
+        "action = \"intended\"",
+        "TRUE"
+      ],
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "result": "Invariant Bound is violated",
+      "generated": 57,
+      "distinct": 25,
+      "counterexample": [
+        "State 1: <Initial predicate>",
+        "/\\ state = \"absent\"",
+        "/\\ waiting = {w1, w2, w3}",
+        "/\\ policy = 0",
+        "/\\ bound = 0",
+        "/\\ winners = {}",
+        "State 2: <Request line 20, col 5 to line 22, col 45 of module ApprovalLifecycle>",
+        "/\\ state = \"pending\"",
+        "/\\ waiting = {w1, w2, w3}",
+        "/\\ policy = 0",
+        "/\\ bound = 0",
+        "/\\ winners = {}",
+        "State 3: <Resolve line 26, col 9 to line 27, col 40 of module ApprovalLifecycle>",
+        "/\\ state = \"approved\"",
+        "/\\ waiting = {w1, w2, w3}",
+        "/\\ policy = 0",
+        "/\\ bound = 0",
+        "/\\ winners = {}",
+        "State 4: <Consume(w1,\"unrelated\") line 35, col 5 to line 41, col 39 of module ApprovalLifecycle>",
+        "/\\ state = \"consumed\"",
+        "/\\ waiting = {w2, w3}",
+        "/\\ policy = 0",
+        "/\\ bound = 0",
+        "/\\ winners = {[worker |-> w1, digest |-> \"unrelated\"]}"
+      ]
+    }
+  ]
+}
