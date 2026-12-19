@@ -111,3 +111,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Exercise real synthetic operations
+
+## Checkpoint CG-006
+
+### Objective and implementation
+Serialize dispatch, usage and receipts across eight synthetic operations
+
+### Requirements and research consulted
+Phase 006 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/__init__.py, src/capabilitygate/adapters.py, src/capabilitygate/gate.py, src/capabilitygate/grants.py, tests/conftest.py, tests/test_slice.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+...............                                                          [100%]
+15 passed in 2.24s
+
+### Security review and unresolved issues
+Private trusted storage only and no arbitrary networking
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Propagate context labels

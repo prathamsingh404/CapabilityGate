@@ -68,7 +68,9 @@ class Grants(Store):
         with self.tx(token, ("agent", "service") if parent else ("admin",)) as t:
             p = t.get("principal", subject)
             require(p and not p["suspended"] and p["role"] in ("agent", "service"))
-            s = s.model_copy(update={"start": s.start or t.now, "expires": s.expires or t.now + 3600})
+            s = s.model_copy(
+                update={"start": s.start or t.now, "expires": s.expires or t.now + 3600}
+            )
             require(t.now <= s.start < s.expires)
             if parent:
                 family, error = chain(t, parent)
