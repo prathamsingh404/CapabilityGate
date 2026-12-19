@@ -246,3 +246,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Build replay
+
+## Checkpoint CG-011
+
+### Objective and implementation
+Compare immutable action histories with fixed or simulated budgets and export deltas
+
+### Requirements and research consulted
+Phase 011 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/gate.py, src/capabilitygate/mcp_server.py, src/capabilitygate/replay.py, tests/test_replay.py
+
+### Tests executed
+uv run pytest -q tests formal/test_refinement.py
+
+### Observed results
+........................                                                 [100%]
+24 passed in 6.96s
+
+### Security review and unresolved issues
+Simulation freezes provenance and actions. Changed policy digest voids consent
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Validate lifecycle and prepare measurements

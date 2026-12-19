@@ -6,8 +6,8 @@ import os
 from mcp.server.fastmcp import FastMCP
 
 from .gate import Gate
-from .policy import Decision
 from .grants import chain
+from .policy import Decision
 
 
 def build(g, token):

@@ -3,6 +3,7 @@ import time
 from pydantic import ValidationError
 
 from .approvals import change, consent, pending
+from .audit import Evidence
 from .flow import join, record
 from .grants import READS, chain
 from .policy import Action, Decision, decide, validate
@@ -44,10 +45,10 @@ def facts(t, a):
         "version": row.get("version"),
         "requires": g.get("approval", False),
         "approved": False,
+        "budgets": [
+            [x["id"], x["calls"], x["used"], x["max_calls"], x["max_bytes"]] for x in family
+        ],
     }
-
-
-from .audit import Evidence
 
 
 class Gate(Evidence):
