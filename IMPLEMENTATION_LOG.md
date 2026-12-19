@@ -30,3 +30,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Implement scoped principals
+
+## Checkpoint CG-004a
+
+### Objective and implementation
+Authenticate opaque expiring sessions and separate tenant roles
+
+### Requirements and research consulted
+Phase 004a in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/storage.py, tests/test_identity.py, tests/test_install.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+..                                                                       [100%]
+2 passed in 3.82s
+
+### Security review and unresolved issues
+Trusted local bootstrap and clock
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Bound delegated authority
