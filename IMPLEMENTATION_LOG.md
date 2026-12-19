@@ -273,3 +273,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Validate lifecycle and prepare measurements
+
+## Checkpoint CG-013
+
+### Objective and implementation
+Measure SQLite dispatch, concurrent agents and deny-all replay with raw timings
+
+### Requirements and research consulted
+Phase 013 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+pyproject.toml, src/capabilitygate/benchmark.py, src/capabilitygate/replay.py, tests/test_perf.py, uv.lock
+
+### Tests executed
+uv run pytest -q tests/test_perf.py
+
+### Observed results
+.                                                                        [100%]
+1 passed in 1.27s
+
+### Security review and unresolved issues
+Single-machine descriptive sample
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Profile and verify measurements

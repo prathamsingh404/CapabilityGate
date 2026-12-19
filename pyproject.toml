@@ -3,7 +3,7 @@ name="capabilitygate"
 version="0.1.0"
 description="Local capability enforcement and policy replay for mediated agent actions"
 requires-python=">=3.12,<3.14"
-dependencies=["pydantic>=2.11,<3","fastapi>=0.116,<1","httpx>=0.28,<1","uvicorn>=0.34,<1","mcp>=1.20,<2","cryptography>=46,<50","typer>=0.16,<1"]
+dependencies=["pydantic>=2.11,<3","fastapi>=0.116,<1","httpx>=0.28,<1","uvicorn>=0.34,<1","mcp>=1.20,<2","cryptography>=46,<50","typer>=0.16,<1","psutil>=6,<8"]
 
 [project.scripts]
 capabilitygate="capabilitygate.cli:app"
@@ -12,7 +12,7 @@ cg="capabilitygate.cli:app"
 requires=["hatchling>=1.27,<2"]
 build-backend="hatchling.build"
 [dependency-groups]
-dev=["pytest>=8,<10","pytest-cov>=6","hypothesis>=6","ruff>=0.11","psutil>=6","mypy>=1.15","bandit>=1.8"]
+dev=["pytest>=8,<10","pytest-cov>=6","hypothesis>=6","ruff>=0.11","mypy>=1.15","bandit>=1.8"]
 [tool.pytest.ini_options]
 testpaths=["tests"]
 [tool.ruff]

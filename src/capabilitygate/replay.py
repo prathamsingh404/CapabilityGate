@@ -64,7 +64,8 @@ def replay(trace, candidate=None, mode="B"):
                 "matched": matched,
                 "grant_change": matched != d["matched"],
                 "flow_change": (reason == "FLOW") != (d["reason"] == "FLOW"),
-                "obligation_change": (before == "REQUIRE_APPROVAL") != (after == "REQUIRE_APPROVAL"),
+                "obligation_change": (before == "REQUIRE_APPROVAL")
+                != (after == "REQUIRE_APPROVAL"),
             }
         )
     comparable = [r for r in rows if r["after"] not in ("UNREPLAYABLE", "ERROR")]
@@ -75,7 +76,9 @@ def replay(trace, candidate=None, mode="B"):
         "total": len(trace),
         "evaluated": len(comparable) if p else 0,
         "changed": sum(r["before"] != r["after"] for r in comparable),
-        "newly_permitted": sum(r["before"] != "ALLOW" and r["after"] == "ALLOW" for r in comparable),
+        "newly_permitted": sum(
+            r["before"] != "ALLOW" and r["after"] == "ALLOW" for r in comparable
+        ),
         "newly_blocked": sum(r["before"] == "ALLOW" and r["after"] == "DENY" for r in comparable),
         "approval_changes": sum(r["obligation_change"] for r in comparable),
         "incomplete": sum(not d.get("snapshot") for d in trace),
