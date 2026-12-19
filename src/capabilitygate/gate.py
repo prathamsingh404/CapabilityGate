@@ -2,7 +2,7 @@ import time
 
 from pydantic import ValidationError
 
-from .approvals import Approvals, change, consent, pending
+from .approvals import change, consent, pending
 from .flow import join, record
 from .grants import READS, chain
 from .policy import Action, Decision, decide, validate
@@ -47,7 +47,10 @@ def facts(t, a):
     }
 
 
-class Gate(Approvals):
+from .audit import Evidence
+
+
+class Gate(Evidence):
     def call(self, token, request, *, evaluate=False):
         start = time.perf_counter_ns()
         with self.tx(token, ("agent", "service")) as t:
@@ -125,6 +128,7 @@ class Gate(Approvals):
                     "evaluate": evaluate,
                 },
             )
+            t.event("evidence", decision=key, receipt=digest(t.get("decision", key)))
             execution = "NOT_DISPATCHED"
             output = None
             if outcome == "ALLOW" and not evaluate:

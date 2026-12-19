@@ -192,3 +192,30 @@ PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
 
 ### Next action
 Verify journal and sign portable evidence
+
+## Checkpoint CG-009
+
+### Objective and implementation
+Verify journal linkage and export Ed25519 signed decision and outcome evidence
+
+### Requirements and research consulted
+Phase 009 in MASTER_SPEC §35. See research inventories and docs/adr for source scope.
+
+### Files changed
+src/capabilitygate/audit.py, src/capabilitygate/gate.py, tests/test_audit.py
+
+### Tests executed
+uv run pytest -q
+
+### Observed results
+...................                                                      [100%]
+19 passed in 2.86s
+
+### Security review and unresolved issues
+External retention of trusted checkpoints required
+
+### Status
+PASS for listed checks only. See REQUIREMENTS_MATRIX for phase coverage.
+
+### Next action
+Confirm stdio MCP interoperability
