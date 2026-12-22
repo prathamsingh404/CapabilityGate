@@ -31,3 +31,7 @@ All 20 invariant rows point to checks and limits. Results live in results/synthe
 ## Files to reread
 
 AGENTS.md, MASTER_SPEC.md, PROJECT_BRIEF.md, REQUIREMENTS_MATRIX.md, KNOWN_ISSUES.md, docs/threat_model.md, docs/security_invariants.md, docs/adr, reports/final_audit.md and current Git changes.
+
+## Workflow dependency review
+
+Pinned the workflow actions and disabled checkout credential persistence. Both synthetic approval tests passed locally with `python -m pytest -q tests/test_approval.py`. YAML parsing succeeded. The local check did not exercise package publication or the hosted dependency audit.
