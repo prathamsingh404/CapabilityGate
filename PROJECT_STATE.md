@@ -35,3 +35,7 @@ AGENTS.md, MASTER_SPEC.md, PROJECT_BRIEF.md, REQUIREMENTS_MATRIX.md, KNOWN_ISSUE
 ## Workflow dependency review
 
 Pinned the workflow actions and disabled checkout credential persistence. Both synthetic approval tests passed locally with `python -m pytest -q tests/test_approval.py`. YAML parsing succeeded. The local check did not exercise package publication or the hosted dependency audit.
+
+## Verifying the disposable smoke environment
+
+Run `python scripts/smoke.py` in the project environment. The disposable CLI and loopback HTTP test passed revocation, audit and replay checks. The local tests directory passed 40 tests. The smoke test uses isolated fixtures and says nothing about external account permissions.
